@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life OS · 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Pretendard','Apple SD Gothic Neo',sans-serif;background:#e8e4dc;color:#2a2a1a;line-height:1.5;}
+.page{background:#f5f2eb;width:100%;max-width:900px;margin:0 auto;min-height:100vh;}
+
+.nav{background:#f5f2eb;padding:14px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:0.5px solid #d8d4c8;position:sticky;top:0;z-index:10;}
+.logo{font-size:18px;font-weight:700;color:#1a3a2a;letter-spacing:-0.5px;}
+.logo em{font-style:italic;color:#2d6a4f;}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.nav-btn{background:transparent;color:#1a3a2a;border:0.5px solid #d8d4c8;padding:7px 14px;border-radius:50px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;}
+.nav-btn:hover{background:#fff;}
+
+.hero{padding:40px 32px 28px;}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;color:#1a3a2a;background:#e0dbc8;padding:4px 10px;border-radius:50px;margin-bottom:14px;text-transform:uppercase;}
+.hero-word{float:right;font-size:11px;color:#7a7a6a;margin-top:20px;}
+.hero-word .ed{color:#1a3a2a;font-weight:700;}
+.hero-title{font-size:26px;font-weight:800;color:#1a3a2a;line-height:1.3;font-family:Georgia,'Noto Serif KR',serif;clear:right;}
+.hero-title em{font-style:italic;color:#2d6a4f;font-weight:700;}
+
+.section{padding:28px 32px;}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.8px;color:#7a7a6a;text-transform:uppercase;margin-bottom:10px;}
+.divider{height:0.5px;background:#d8d4c8;margin:0 32px;}
+
+.vision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.vision-card{background:#fff;border:0.5px solid #d8d4c8;border-radius:12px;padding:12px 14px;}
+.vision-card .k{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px;}
+.vision-card .v{font-size:12px;line-height:1.45;color:#5a5a4a;}
+.vc-s .k{color:#7a5a1a;} .vc-s{border-left:2px solid #b8935e;}
+.vc-c .k{color:#1a3a2a;} .vc-c{border-left:2px solid #2d6a4f;}
+.vc-r .k{color:#7a4a3a;} .vc-r{border-left:2px solid #a36a4f;}
+.vc-h .k{color:#3a5a2a;} .vc-h{border-left:2px solid #6a8a4a;}
+.vc-b .k{color:#7a4a5a;} .vc-b{border-left:2px solid #a36a7a;}
+.vc-a .k{color:#5a5a4a;} .vc-a{border-left:2px solid #8a8a7a;}
+
+.card{background:#fff;border:0.5px solid #d8d4c8;border-radius:12px;padding:18px 20px;}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:12px;}
+.card-title{font-size:13px;font-weight:700;color:#1a3a2a;}
+.card-meta{font-size:11px;color:#7a7a6a;}
+
+.prayer-row{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;color:#2a2a1a;}
+.prayer-row .n{color:#7a7a6a;font-size:11px;min-width:18px;}
+.prayer-row .t{flex:1;}
+
+.intent-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#1a3a2a;border-radius:12px;color:#f5f2eb;font-size:12px;gap:12px;}
+.intent-bar .lbl{color:#9FE1CB;white-space:nowrap;font-weight:600;}
+.intent-bar .val{font-weight:500;text-align:right;flex:1;font-style:italic;}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.kpi{background:#fff;border:0.5px solid #d8d4c8;border-radius:12px;padding:14px 16px;}
+.kpi .lbl{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#7a7a6a;margin-bottom:5px;}
+.kpi .val{font-size:22px;font-weight:800;color:#1a3a2a;}
+
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.cat-card{background:#fff;border:0.5px solid #d8d4c8;border-radius:12px;padding:14px 16px;}
+.cat-card.cc-s{border-left:2px solid #b8935e;}
+.cat-card.cc-c{border-left:2px solid #2d6a4f;}
+.cat-card.cc-r{border-left:2px solid #a36a4f;}
+.cat-card.cc-h{border-left:2px solid #6a8a4a;}
+.cat-card.cc-b{border-left:2px solid #a36a7a;}
+.cat-card.cc-a{border-left:2px solid #8a8a7a;}
+.cat-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.cat-name{font-size:13px;font-weight:700;color:#1a3a2a;}
+.cat-pct{font-size:12px;color:#7a7a6a;font-weight:600;}
+.cat-bar{height:3px;background:#e8e4d8;border-radius:3px;overflow:hidden;margin-bottom:12px;}
+.cat-bar .fill{height:100%;transition:width 0.3s;}
+.goal-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;line-height:1.85;color:#5a5a4a;}
+.goal-row .label{flex:1;min-width:0;}
+.goal-row .nums{white-space:nowrap;color:#1a3a2a;font-weight:600;}
+
+.port-total-line{font-size:11px;color:#7a7a6a;}
+.port-total-line strong{color:#1a3a2a;font-weight:700;}
+.port-bar-wrap{display:flex;height:20px;border-radius:50px;overflow:hidden;margin:10px 0 8px;background:#e8e4d8;}
+.port-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#5a5a4a;margin-bottom:12px;}
+.port-legend .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+.port-row{display:grid;grid-template-columns:10px 1fr auto auto 14px;gap:10px;align-items:center;padding:10px 0;border-bottom:0.5px solid #e8e4d8;font-size:12px;}
+.port-row:last-of-type{border-bottom:0;}
+.port-dot{width:8px;height:8px;border-radius:50%;}
+.port-name{font-weight:700;color:#1a3a2a;}
+.port-sub{font-size:10px;color:#7a7a6a;margin-top:2px;}
+.port-pct-wrap{text-align:right;min-width:52px;}
+.port-pct{font-size:11px;color:#7a7a6a;font-weight:600;}
+.port-pct-bar{height:2px;background:#e8e4d8;border-radius:2px;margin-top:3px;}
+
+.time-bar-wrap{display:flex;height:22px;border-radius:50px;overflow:hidden;margin-bottom:10px;background:#e8e4d8;}
+
+.log-grid{display:grid;grid-template-columns:74px 1fr 60px 100px;gap:6px 8px;align-items:center;font-size:12px;}
+.log-k{font-weight:700;font-size:11px;letter-spacing:.5px;text-transform:uppercase;}
+input[type=text],textarea{font-family:inherit;font-size:13px;padding:8px 12px;border:0.5px solid #d8d4c8;border-radius:8px;background:#f5f2eb;color:#2a2a1a;outline:none;width:100%;}
+input[type=text]:focus,textarea:focus{background:#fff;border-color:#1a3a2a;}
+textarea{line-height:1.55;resize:vertical;}
+.log-grid input[type=text]{padding:7px 10px;font-size:12px;}
+.log-time-input,.log-money-input{text-align:center;}
+
+.diary-label{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#7a7a6a;margin:14px 0 6px;}
+#diary{min-height:80px;}
+
+.save-btn{background:#1a3a2a;color:#f5f2eb;border:none;padding:10px 22px;border-radius:50px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.3px;}
+.save-btn:hover{background:#2d6a4f;}
+.save-row{display:flex;justify-content:flex-end;margin-top:12px;}
+
+.weekly-card{background:#e0dbc8;border:0.5px solid #c8c0a8;border-radius:12px;padding:18px 20px;}
+.weekly-card .card-title{color:#5a3a1a;}
+.weekly-card .card-meta{color:#7a5a3a;}
+.reflect-block{margin-bottom:14px;}
+.reflect-q{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#5a3a1a;margin-bottom:6px;}
+.weekly-card textarea{background:#f5f2eb;border-color:#c8c0a8;min-height:54px;}
+.weekly-card textarea:focus{background:#fff;border-color:#5a3a1a;}
+
+.ed{cursor:text;border-radius:3px;padding:1px 4px;transition:background 0.15s;outline:none;display:inline-block;min-width:20px;}
+.ed:hover{background:#f0ebde;}
+.ed:focus{background:#fff;box-shadow:inset 0 0 0 0.5px #1a3a2a;}
+.add-btn{background:transparent;border:0.5px dashed #c8c0a8;cursor:pointer;padding:7px 14px;border-radius:50px;font-size:11px;color:#7a7a6a;font-family:inherit;margin-top:10px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;}
+.add-btn:hover{background:#f0ebde;border-style:solid;color:#1a3a2a;}
+.x-btn{background:transparent;border:0;cursor:pointer;color:#aaa;font-size:15px;padding:0 4px;line-height:1;font-family:inherit;}
+.x-btn:hover{color:#7a2a2a;}
+.check{width:15px;height:15px;border:1px solid #d8d4c8;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-right:8px;flex-shrink:0;background:#fff;}
+.check.on{background:#1a3a2a;border-color:#1a3a2a;color:#f5f2eb;font-size:11px;}
+
+.past-entry{padding:14px 0;border-bottom:0.5px solid #e8e4d8;font-size:13px;}
+.past-entry:last-child{border-bottom:0;}
+.past-entry.weekly{background:#e0dbc8;border-radius:12px;margin-bottom:10px;border-bottom:0;padding:14px 18px;}
+.past-date{font-weight:700;color:#1a3a2a;font-size:13px;}
+.past-time{font-size:11px;color:#7a7a6a;}
+.pe-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:50px;margin:0 4px 4px 0;background:#f5f2eb;border:0.5px solid #d8d4c8;color:#5a5a4a;}
+
+.footer{background:#111d15;padding:20px 32px;margin-top:20px;}
+.footer-text{font-size:11px;color:rgba(255,255,255,0.45);}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="nav">
+  <div class="logo">Life<em>OS</em></div>
+  <div class="nav-right">
+    <button class="nav-btn" id="export-btn">백업</button>
+    <button class="nav-btn" id="import-btn">불러오기</button>
+    <input type="file" id="import-file" accept=".json" style="display:none;" />
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-word">올해의 단어 · <span class="ed" data-key="yearWord" contenteditable="true">신실</span></div>
+  <div class="badge">2026 Vision</div>
+  <div class="hero-title">"<span class="ed" data-key="mantra" contenteditable="true">하나님 안에서 일상에 두발을 딛고</span><br><em><span class="ed" data-key="mantra2" contenteditable="true">신실히 살아내는 한 해</span></em>"</div>
+</div>
+
+<div class="section" style="padding-top:8px;">
+  <div class="sec-label">Vision by category</div>
+  <div class="vision-grid">
+    <div class="vision-card vc-s"><div class="k">S · 영성</div><div class="v ed" data-key="vision_S" contenteditable="true">말씀 기반 영성, 가정예배로 확장</div></div>
+    <div class="vision-card vc-c"><div class="k">C · 커리어</div><div class="v ed" data-key="vision_C" contenteditable="true">주신 자원을 낭비 없이 확장·실행</div></div>
+    <div class="vision-card vc-r"><div class="k">R · 관계</div><div class="v ed" data-key="vision_R" contenteditable="true">사랑하되 건강한 경계, 부탁할 줄 알기</div></div>
+    <div class="vision-card vc-h"><div class="k">H · 건강</div><div class="v ed" data-key="vision_H" contenteditable="true">근력·체지방 타겟, 매일 운동</div></div>
+    <div class="vision-card vc-b"><div class="k">B · 뷰티</div><div class="v ed" data-key="vision_B" contenteditable="true">셀프케어 꾸준한 시스템</div></div>
+    <div class="vision-card vc-a"><div class="k">A · 행정/자산</div><div class="v ed" data-key="vision_A" contenteditable="true">분기별 점검, 우선순위 정리</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">기도제목</div>
+      <div class="card-meta">+ 추가, 클릭으로 수정</div>
+    </div>
+    <div id="prayer-list"></div>
+    <button class="add-btn" id="add-prayer">+ 기도제목 추가</button>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="intent-bar">
+    <span class="lbl">이번주 단 하나의 의도 →</span>
+    <span class="val" id="week-intent">아직 설정 전 · 일요일 회고에서 입력</span>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="sec-label">This month</div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">평균 달성률</div><div class="val" id="kpi-progress">0%</div></div>
+    <div class="kpi"><div class="lbl">수입</div><div class="val" id="kpi-income">₩0</div></div>
+    <div class="kpi"><div class="lbl">지출</div><div class="val" id="kpi-expense">₩0</div></div>
+    <div class="kpi"><div class="lbl">기록일</div><div class="val" id="kpi-days">0일</div></div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="sec-label">Goals by category</div>
+  <div class="cat-grid" id="cat-grid"></div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">I · 재테크 포트폴리오</div>
+      <div class="port-total-line">총 자산 <strong id="port-total">₩0</strong> · 월적립 <strong id="port-monthly">₩0</strong></div>
+    </div>
+    <div class="port-bar-wrap" id="port-bar"></div>
+    <div class="port-legend" id="port-legend"></div>
+    <div id="port-list"></div>
+    <button class="add-btn" id="add-port">+ 자산 항목 추가</button>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">이번주 시간 배분</div>
+      <div class="card-meta" id="week-total">총 0h 기록됨</div>
+    </div>
+    <div class="time-bar-wrap" id="time-bar"></div>
+    <div class="port-legend" id="time-legend"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">오늘의 기록 · <span id="today-date">—</span></div>
+      <div class="card-meta">5분이면 충분</div>
+    </div>
+    <div class="log-grid" id="logger"></div>
+    <div class="diary-label">오늘의 한 줄 · 감사 · 배운 것</div>
+    <textarea id="diary" placeholder="오늘 하루 어땠어요?"></textarea>
+    <div class="save-row"><button class="save-btn" id="save-today">오늘 기록 저장</button></div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="weekly-card">
+    <div class="card-head">
+      <div class="card-title">주간회고 · 일요일 저녁</div>
+      <div class="card-meta">손다이어리 펼쳐놓고 한 주를 돌아보기</div>
+    </div>
+    <div class="reflect-block"><div class="reflect-q">이번주 가장 감사했던 한 가지</div><textarea id="reflect-grateful" placeholder="구체적으로 한 가지만"></textarea></div>
+    <div class="reflect-block"><div class="reflect-q">에너지가 새고 있는 곳</div><textarea id="reflect-leak" placeholder="시간·돈·관계 어디서든"></textarea></div>
+    <div class="reflect-block"><div class="reflect-q">다음주 단 하나의 의도</div><textarea id="reflect-intent" placeholder="여러 개가 아니라 단 하나 · 위 초록 배너에 자동 반영"></textarea></div>
+    <div class="reflect-block"><div class="reflect-q">자유로운 회고</div><textarea id="reflect-free" placeholder="손다이어리 한 주치를 읽으며 떠오르는 것" style="min-height:100px;"></textarea></div>
+    <div class="save-row"><button class="save-btn" id="save-weekly">이번주 회고 저장</button></div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">지난 기록</div>
+      <div class="card-meta">회고는 베이지, 일상은 흰색</div>
+    </div>
+    <div id="past-list"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-text">Life OS · 본인만을 위한 운영체제 · 데이터는 이 브라우저에만 저장됩니다</div>
+</div>
+
+</div>
+
+<script>
+(function(){
+  const STATE_KEY = 'lifeos_state';
+  const ENTRIES_KEY = 'lifeos_entries';
+
+  const CAT_META = {
+    S: {name:'영성', color:'#b8935e', dark:'#7a5a1a'},
+    C: {name:'커리어', color:'#2d6a4f', dark:'#1a3a2a'},
+    R: {name:'관계', color:'#a36a4f', dark:'#7a4a3a'},
+    H: {name:'건강', color:'#6a8a4a', dark:'#3a5a2a'},
+    B: {name:'뷰티', color:'#a36a7a', dark:'#7a4a5a'},
+    A: {name:'행정/자산', color:'#8a8a7a', dark:'#5a5a4a'}
+  };
+
+  const defaultState = {
+    mantra: "하나님 안에서 일상에 두발을 딛고",
+    mantra2: "신실히 살아내는 한 해",
+    yearWord: "신실",
+    visions: { S:"말씀 기반 영성, 가정예배로 확장", C:"주신 자원을 낭비 없이 확장·실행", R:"사랑하되 건강한 경계, 부탁할 줄 알기", H:"근력·체지방 타겟, 매일 운동", B:"셀프케어 꾸준한 시스템", A:"분기별 점검, 우선순위 정리" },
+    prayers: [],
+    goals: {
+      S: [{label:"통독 (매일 3장)", current:0, target:90, unit:"장"},{label:"금요철야예배", current:0, target:4, unit:"회"},{label:"주일 소그룹", current:0, target:4, unit:"회"}],
+      C: [{label:"SB 월매출", current:0, target:5000, unit:"만원"},{label:"WC 월매출", current:0, target:3000, unit:"만원"},{label:"미국법인·한국개인 매출 기록", current:0, target:1, unit:"건"}],
+      R: [{label:"부모님 데이트", current:0, target:1, unit:"회"},{label:"친구 동역 만남", current:0, target:2, unit:"회"},{label:"데이트 (앱)", current:0, target:2, unit:"회"}],
+      H: [{label:"운동 (주4회)", current:0, target:16, unit:"회"},{label:"정기검진 (구강·자궁·종합)", current:0, target:3, unit:"건"}],
+      B: [{label:"셀프케어 빈도", current:0, target:8, unit:"회"}],
+      A: [{label:"세무사 미팅 (4-5월)", done:false, priority:true},{label:"농지변호사 미팅 (4-5월)", done:false, priority:true},{label:"상가 증여 미팅 (4-5월)", done:false, priority:true}]
+    },
+    portfolio: [
+      {name:'청약통장', current:0, target:25000000, monthly:100000, color:'#2d6a4f'},
+      {name:'ISA', current:0, target:40000000, monthly:1000000, color:'#5a7a4a'},
+      {name:'미국주식', current:0, target:50000000, monthly:1000000, color:'#1a3a2a'},
+      {name:'한국주식', current:0, target:30000000, monthly:500000, color:'#a36a4f'},
+      {name:'금', current:0, target:10000000, monthly:0, color:'#b8935e'},
+      {name:'비트코인', current:0, target:5000000, monthly:0, color:'#5a5a4a'}
+    ]
+  };
+
+  let state = JSON.parse(JSON.stringify(defaultState));
+  let entries = [];
+
+  try { const r = localStorage.getItem(STATE_KEY); if (r) { const loaded = JSON.parse(r); state = {...defaultState, ...loaded}; if (!state.portfolio) state.portfolio = defaultState.portfolio; } } catch(e){}
+  try { const r = localStorage.getItem(ENTRIES_KEY); if (r) entries = JSON.parse(r); } catch(e){}
+
+  function saveState(){ try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch(e){ alert('저장 실패: ' + e.message); } }
+  function saveEntries(){ try { localStorage.setItem(ENTRIES_KEY, JSON.stringify(entries)); } catch(e){ alert('저장 실패: ' + e.message); } }
+
+  document.querySelectorAll('.ed[data-key]').forEach(el => {
+    const key = el.dataset.key;
+    if (key === 'mantra') el.textContent = state.mantra;
+    else if (key === 'mantra2') el.textContent = state.mantra2;
+    else if (key === 'yearWord') el.textContent = state.yearWord;
+    else if (key.startsWith('vision_')) el.textContent = state.visions[key.slice(7)];
+    el.addEventListener('blur', () => {
+      const v = el.textContent.trim();
+      if (key === 'mantra') state.mantra = v;
+      else if (key === 'mantra2') state.mantra2 = v;
+      else if (key === 'yearWord') state.yearWord = v;
+      else if (key.startsWith('vision_')) state.visions[key.slice(7)] = v;
+      saveState();
+    });
+  });
+
+  function renderPrayers(){
+    const list = document.getElementById('prayer-list');
+    list.innerHTML = '';
+    state.prayers.forEach((p, i) => {
+      const row = document.createElement('div');
+      row.className = 'prayer-row';
+      row.innerHTML = `<span class="n">${i+1}.</span><span class="t ed" contenteditable="true"></span><button class="x-btn">×</button>`;
+      const span = row.querySelector('.ed');
+      span.textContent = p;
+      span.addEventListener('blur', () => { state.prayers[i] = span.textContent.trim(); saveState(); });
+      row.querySelector('.x-btn').addEventListener('click', () => { state.prayers.splice(i,1); saveState(); renderPrayers(); });
+      list.appendChild(row);
+    });
+  }
+  document.getElementById('add-prayer').addEventListener('click', () => {
+    state.prayers.push('새 기도제목');
+    saveState(); renderPrayers();
+    setTimeout(() => { const items = document.querySelectorAll('#prayer-list .ed'); const last = items[items.length-1]; if (last) { last.focus(); document.execCommand('selectAll', false, null); } }, 50);
+  });
+  renderPrayers();
+
+  function renderCategories(){
+    const grid = document.getElementById('cat-grid');
+    grid.innerHTML = '';
+    Object.keys(CAT_META).forEach(k => {
+      const m = CAT_META[k];
+      const goals = state.goals[k] || [];
+      let pct = 0, count = 0;
+      goals.forEach(g => {
+        if ('done' in g) { pct += g.done ? 100 : 0; count++; }
+        else if (g.target > 0) { pct += Math.min(100, (g.current/g.target)*100); count++; }
+      });
+      const avgPct = count ? Math.round(pct/count) : 0;
+      const card = document.createElement('div');
+      card.className = `cat-card cc-${k.toLowerCase()}`;
+      card.innerHTML = `<div class="cat-head"><div class="cat-name">${k} · ${m.name}</div><div class="cat-pct">${avgPct}%</div></div><div class="cat-bar"><div class="fill" style="width:${avgPct}%;background:${m.color};"></div></div><div data-goals="${k}"></div><button class="add-btn" data-add-goal="${k}">+ 목표 추가</button>`;
+      grid.appendChild(card);
+      const goalsEl = card.querySelector(`[data-goals="${k}"]`);
+      goals.forEach((g, i) => {
+        const row = document.createElement('div');
+        row.className = 'goal-row';
+        if ('done' in g) {
+          const priority = g.priority ? '<span style="color:#a32d2d;font-weight:700;">●</span> ' : '';
+          row.innerHTML = `<span style="flex:1;"><span class="check ${g.done?'on':''}" data-toggle>${g.done?'✓':''}</span>${priority}<span class="ed label" contenteditable="true" style="${g.done?'text-decoration:line-through;opacity:0.55;':''}"></span></span><button class="x-btn" data-x>×</button>`;
+          row.querySelector('.label').textContent = g.label;
+          row.querySelector('[data-toggle]').addEventListener('click', () => { g.done = !g.done; saveState(); renderCategories(); });
+        } else {
+          row.innerHTML = `<span class="ed label" contenteditable="true"></span><span class="nums"><span class="ed" contenteditable="true" data-cur>${g.current}</span> / <span class="ed" contenteditable="true" data-tgt>${g.target}</span> ${g.unit}</span><button class="x-btn" data-x>×</button>`;
+          row.querySelector('.label').textContent = g.label;
+          row.querySelector('[data-cur]').addEventListener('blur', e => { g.current = Number(e.target.textContent.replace(/[^0-9.-]/g,''))||0; saveState(); renderCategories(); });
+          row.querySelector('[data-tgt]').addEventListener('blur', e => { g.target = Number(e.target.textContent.replace(/[^0-9.-]/g,''))||0; saveState(); renderCategories(); });
+        }
+        row.querySelector('.label').addEventListener('blur', e => { g.label = e.target.textContent.trim(); saveState(); });
+        row.querySelector('[data-x]').addEventListener('click', () => { goals.splice(i,1); saveState(); renderCategories(); });
+        goalsEl.appendChild(row);
+      });
+      card.querySelector('[data-add-goal]').addEventListener('click', () => {
+        if (k === 'A') goals.push({label:'새 항목', done:false}); else goals.push({label:'새 목표', current:0, target:1, unit:'회'});
+        saveState(); renderCategories();
+      });
+    });
+    updateKPIs();
+  }
+
+  function renderPortfolio(){
+    const list = document.getElementById('port-list');
+    const bar = document.getElementById('port-bar');
+    const legend = document.getElementById('port-legend');
+    const total = state.portfolio.reduce((s,p) => s + (p.current||0), 0);
+    const monthlyTotal = state.portfolio.reduce((s,p) => s + (p.monthly||0), 0);
+    document.getElementById('port-total').textContent = '₩' + total.toLocaleString();
+    document.getElementById('port-monthly').textContent = '₩' + monthlyTotal.toLocaleString();
+    bar.innerHTML = ''; legend.innerHTML = '';
+    if (total > 0) {
+      state.portfolio.forEach(p => {
+        if (p.current > 0) {
+          const seg = document.createElement('div');
+          seg.style.cssText = `width:${(p.current/total)*100}%;background:${p.color};`;
+          seg.title = `${p.name} ₩${p.current.toLocaleString()}`;
+          bar.appendChild(seg);
+          const l = document.createElement('span');
+          l.innerHTML = `<span class="sw" style="background:${p.color};"></span>${p.name} ${Math.round((p.current/total)*100)}%`;
+          legend.appendChild(l);
+        }
+      });
+    }
+    list.innerHTML = '';
+    state.portfolio.forEach((p, i) => {
+      const goalPct = p.target > 0 ? Math.min(100, Math.round((p.current/p.target)*100)) : 0;
+      const row = document.createElement('div');
+      row.className = 'port-row';
+      row.innerHTML = `<div class="port-dot" style="background:${p.color};"></div><div style="min-width:0;"><div class="port-name ed" contenteditable="true" data-pn>${p.name}</div><div class="port-sub">월적립 ₩<span class="ed" contenteditable="true" data-pmo>${p.monthly.toLocaleString()}</span></div></div><div style="text-align:right;"><div>현재 ₩<span class="ed" contenteditable="true" data-pcu>${p.current.toLocaleString()}</span></div><div class="port-sub">목표 ₩<span class="ed" contenteditable="true" data-pta>${p.target.toLocaleString()}</span></div></div><div class="port-pct-wrap"><div class="port-pct">진행 ${goalPct}%</div><div class="port-pct-bar"><div style="width:${goalPct}%;height:100%;background:${p.color};"></div></div></div><button class="x-btn" data-px>×</button>`;
+      row.querySelector('[data-pn]').addEventListener('blur', e => { p.name = e.target.textContent.trim(); saveState(); renderPortfolio(); });
+      row.querySelector('[data-pmo]').addEventListener('blur', e => { p.monthly = Number(e.target.textContent.replace(/[^0-9.-]/g,''))||0; saveState(); renderPortfolio(); });
+      row.querySelector('[data-pcu]').addEventListener('blur', e => { p.current = Number(e.target.textContent.replace(/[^0-9.-]/g,''))||0; saveState(); renderPortfolio(); });
+      row.querySelector('[data-pta]').addEventListener('blur', e => { p.target = Number(e.target.textContent.replace(/[^0-9.-]/g,''))||0; saveState(); renderPortfolio(); });
+      row.querySelector('[data-px]').addEventListener('click', () => { state.portfolio.splice(i,1); saveState(); renderPortfolio(); });
+      list.appendChild(row);
+    });
+  }
+  document.getElementById('add-port').addEventListener('click', () => {
+    const palette = ['#2d6a4f','#5a7a4a','#1a3a2a','#a36a4f','#b8935e','#5a5a4a','#7a4a5a','#5a4a8a'];
+    state.portfolio.push({name:'새 자산', current:0, target:0, monthly:0, color: palette[state.portfolio.length % palette.length]});
+    saveState(); renderPortfolio();
+  });
+
+  function thisMonthEntries(){ const now = new Date(); const m = now.getMonth(), y = now.getFullYear(); return entries.filter(e => { const d = new Date(e.date); return d.getMonth()===m && d.getFullYear()===y && (e.type||'daily')==='daily'; }); }
+  function thisWeekEntries(){ const now = new Date(); const start = new Date(now); start.setDate(now.getDate() - now.getDay()); start.setHours(0,0,0,0); return entries.filter(e => new Date(e.date) >= start && (e.type||'daily')==='daily'); }
+  function updateKPIs(){
+    let totalPct = 0, count = 0;
+    Object.values(state.goals).forEach(arr => arr.forEach(g => { if ('done' in g) { totalPct += g.done ? 100 : 0; count++; } else if (g.target > 0) { totalPct += Math.min(100, (g.current/g.target)*100); count++; } }));
+    document.getElementById('kpi-progress').textContent = (count ? Math.round(totalPct/count) : 0) + '%';
+    const monthE = thisMonthEntries();
+    let income = 0, expense = 0;
+    monthE.forEach(e => Object.keys(CAT_META).forEach(k => { const v = e[k]?.money || 0; if (v > 0) expense += v; else income += -v; }));
+    document.getElementById('kpi-income').textContent = '₩' + income.toLocaleString();
+    document.getElementById('kpi-expense').textContent = '₩' + expense.toLocaleString();
+    document.getElementById('kpi-days').textContent = monthE.length + '일';
+    const weekE = thisWeekEntries();
+    const times = {S:0,C:0,R:0,H:0,B:0,A:0};
+    weekE.forEach(e => Object.keys(times).forEach(k => { times[k] += e[k]?.time || 0; }));
+    const total = Object.values(times).reduce((a,b)=>a+b,0);
+    document.getElementById('week-total').textContent = `총 ${total.toFixed(1)}h 기록됨`;
+    const bar = document.getElementById('time-bar');
+    const legend = document.getElementById('time-legend');
+    bar.innerHTML = ''; legend.innerHTML = '';
+    if (total > 0) {
+      Object.keys(times).forEach(k => {
+        if (times[k] > 0) {
+          const seg = document.createElement('div');
+          seg.style.cssText = `width:${(times[k]/total)*100}%;background:${CAT_META[k].color};`;
+          bar.appendChild(seg);
+          const l = document.createElement('span');
+          l.innerHTML = `<span class="sw" style="background:${CAT_META[k].color};"></span>${k} ${times[k]}h`;
+          legend.appendChild(l);
+        }
+      });
+    }
+  }
+
+  const today = new Date();
+  document.getElementById('today-date').textContent = `${today.getMonth()+1}월 ${today.getDate()}일 ${'일월화수목금토'[today.getDay()]}`;
+  const logger = document.getElementById('logger');
+  Object.keys(CAT_META).forEach(k => {
+    const m = CAT_META[k];
+    const block = document.createElement('div');
+    block.style.cssText = 'display:contents;';
+    block.innerHTML = `<div class="log-k" style="color:${m.dark};">${k} ${m.name}</div><input type="text" data-log-note="${k}" placeholder="한 줄 메모" /><input type="text" class="log-time-input" data-log-time="${k}" placeholder="0h" /><input type="text" class="log-money-input" data-log-money="${k}" placeholder="₩0 (수입 −)" />`;
+    logger.appendChild(block);
+  });
+
+  document.getElementById('save-today').addEventListener('click', () => {
+    const dateStr = today.toISOString().split('T')[0];
+    const entry = { date: dateStr, type: 'daily', diary: document.getElementById('diary').value.trim() };
+    Object.keys(CAT_META).forEach(k => { entry[k] = { note: document.querySelector(`[data-log-note="${k}"]`).value.trim(), time: Number(document.querySelector(`[data-log-time="${k}"]`).value.replace(/[^0-9.-]/g,'')) || 0, money: Number(document.querySelector(`[data-log-money="${k}"]`).value.replace(/[^0-9.-]/g,'')) || 0 }; });
+    const idx = entries.findIndex(e => e.date === dateStr && (e.type||'daily')==='daily');
+    if (idx >= 0) entries[idx] = entry; else entries.unshift(entry);
+    saveEntries(); renderPast(); updateKPIs();
+    const btn = document.getElementById('save-today'); btn.textContent = '저장됨 ✓'; setTimeout(() => btn.textContent = '오늘 기록 저장', 1500);
+  });
+
+  document.getElementById('save-weekly').addEventListener('click', () => {
+    const dateStr = today.toISOString().split('T')[0];
+    const entry = { date: dateStr, type: 'weekly', grateful: document.getElementById('reflect-grateful').value.trim(), leak: document.getElementById('reflect-leak').value.trim(), intent: document.getElementById('reflect-intent').value.trim(), free: document.getElementById('reflect-free').value.trim() };
+    entries.unshift(entry);
+    saveEntries(); renderPast(); renderIntent();
+    ['reflect-grateful','reflect-leak','reflect-intent','reflect-free'].forEach(id => document.getElementById(id).value = '');
+    const btn = document.getElementById('save-weekly'); btn.textContent = '저장됨 ✓'; setTimeout(() => btn.textContent = '이번주 회고 저장', 1500);
+  });
+
+  function renderIntent(){
+    const weekly = entries.filter(e => e.type === 'weekly').sort((a,b) => b.date.localeCompare(a.date));
+    const latest = weekly[0];
+    const el = document.getElementById('week-intent');
+    if (latest && latest.intent) el.textContent = latest.intent;
+  }
+
+  function renderPast(){
+    const past = document.getElementById('past-list');
+    if (!entries.length) { past.innerHTML = '<div style="color:#aaa;font-size:13px;padding:8px 0;">아직 기록이 없어요. 첫 날을 채워보세요.</div>'; return; }
+    past.innerHTML = '';
+    entries.slice(0, 30).forEach(e => {
+      const d = new Date(e.date);
+      const row = document.createElement('div');
+      if (e.type === 'weekly') {
+        row.className = 'past-entry weekly';
+        row.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;"><div class="past-date" style="color:#5a3a1a;">주간회고 · ${d.getMonth()+1}/${d.getDate()}</div></div>${e.grateful ? `<div style="margin-bottom:6px;font-size:12px;"><span style="font-weight:700;color:#7a5a3a;">감사 ·</span> <span style="color:#5a3a1a;">${e.grateful}</span></div>`:''}${e.leak ? `<div style="margin-bottom:6px;font-size:12px;"><span style="font-weight:700;color:#7a5a3a;">누수 ·</span> <span style="color:#5a3a1a;">${e.leak}</span></div>`:''}${e.intent ? `<div style="margin-bottom:6px;font-size:12px;"><span style="font-weight:700;color:#7a5a3a;">다음주 의도 ·</span> <span style="color:#5a3a1a;font-weight:700;font-style:italic;">${e.intent}</span></div>`:''}${e.free ? `<div style="font-size:12px;line-height:1.6;white-space:pre-wrap;padding-top:8px;border-top:0.5px solid #c8c0a8;margin-top:8px;color:#5a3a1a;">${e.free}</div>`:''}`;
+      } else {
+        row.className = 'past-entry';
+        const tags = Object.keys(CAT_META).filter(k => e[k]?.note).map(k => `<span class="pe-tag" style="border-color:${CAT_META[k].color};color:${CAT_META[k].dark};">${k} ${e[k].note}</span>`).join('');
+        row.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;"><div class="past-date">${d.getMonth()+1}/${d.getDate()} ${'일월화수목금토'[d.getDay()]}</div><div class="past-time">${Object.keys(CAT_META).reduce((s,k)=>s+(e[k]?.time||0),0).toFixed(1)}h</div></div>${tags ? `<div style="margin-bottom:6px;line-height:2;">${tags}</div>`:''}${e.diary ? `<div style="color:#5a5a4a;line-height:1.6;white-space:pre-wrap;">${e.diary}</div>`:''}`;
+      }
+      past.appendChild(row);
+    });
+  }
+
+  document.getElementById('export-btn').addEventListener('click', () => {
+    const data = { state, entries, exportedAt: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `lifeos_backup_${new Date().toISOString().split('T')[0]}.json`; a.click();
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('import-btn').addEventListener('click', () => document.getElementById('import-file').click());
+  document.getElementById('import-file').addEventListener('change', (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    if (!confirm('현재 데이터를 백업 파일로 대체합니다. 계속할까요?')) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.state) { state = data.state; saveState(); }
+        if (data.entries) { entries = data.entries; saveEntries(); }
+        location.reload();
+      } catch(err) { alert('파일을 읽을 수 없어요: ' + err.message); }
+    };
+    reader.readAsText(file);
+  });
+
+  renderCategories();
+  renderPortfolio();
+  renderIntent();
+  renderPast();
+})();
+</script>
+</body>
+</html>
